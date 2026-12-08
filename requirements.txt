@@ -1,0 +1,15 @@
+# Core deep-learning stack
+torch>=2.2
+torchvision>=0.17
+# Numerics / data / plotting
+numpy          # on an Intel Mac with torch 2.2.x you need: numpy<2
+pandas
+matplotlib
+seaborn
+scikit-learn
+tqdm
+pillow
+# Notebook runtime (not needed on Colab)
+ipykernel
+# Optional: only needed for the Kaggle API download cell
+kaggle

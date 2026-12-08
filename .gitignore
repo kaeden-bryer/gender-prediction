@@ -1,0 +1,11 @@
+.venv/
+.ipynb_checkpoints/
+.DS_Store
+# Secrets (e.g. KAGGLE_API_TOKEN)
+.env
+# Dataset and large artifacts stay out of git
+data/*
+!data/.gitkeep
+checkpoints/*
+!checkpoints/.gitkeep
+api.txt
