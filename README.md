@@ -183,9 +183,9 @@ Figures are made at printed size (3.5 in single column, 7.16 in full width) at 3
 1. **Open the notebook in Colab** on a T4 runtime, add the `KAGGLE_API_TOKEN` secret, and make the two config-cell edits (outputs on Drive, data on `/content`). See "Recommended: run on Google Colab".
 2. **Download the data** (cell 1c), then run the **smoke test** on the real images and delete its outputs.
 3. **Full run.** Watch the first 2–3 epochs of Model A. If val accuracy stays near ~52% (the majority class), the paper's tiny weight init is stalling: set `LH_INIT = "kaiming"` and note it as a deviation in the report.
-4. **Verify against the paper PDF** (marked "verify" in the notebook):
-   - the Adience gender accuracy: 85.9 ± 1.4% single crop, 86.8 ± 1.4% over-sample. Also update `PAPER_RESULTS` in section 9 if needed.
-   - momentum 0.9 and weight decay 5e-4, which come from the authors' released Caffe solver rather than the paper text.
+4. **Paper values: verified.**
+   - The Adience gender accuracy matches Table 2 of the paper: 85.9 ± 1.4% single crop and 86.8 ± 1.4% over-sample.
+   - Momentum 0.9 and weight decay 5e-4 are not in the paper text. They match the authors' released Caffe solver (`GilLevi/AgeGenderDeepLearning`).
 5. **Optional ablation** if time allows: rerun with `MIN_AGE = 10` to quantify how much infants drag accuracy down. This is a good one-line finding for the discussion.
 6. **Write the report** (IEEE Transactions template, max 8 pages). Map the notebook to the required sections:
    - *Dataset and pre-processing*: §2–3, including the UTKFace vs Adience comparison table in §3b

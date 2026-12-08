@@ -30,9 +30,9 @@ The training engine is in §5, *before* the sweep, because the sweep calls `fit(
 - **Model A input scaling is Caffe-style:** pixels on the 0–255 scale minus the per-channel train mean (`Normalize(mean, std=1/255)`). The paper's N(0, 0.01²) init only trains with inputs this large. Unit-variance inputs would make activations vanish. `LH_INIT = "kaiming"` is the documented fallback if training stalls near the majority-class accuracy (~52%).
 - `MaxPool2d(..., ceil_mode=True)` reproduces Caffe's rounding, so the blob sizes match the paper (96×28×28 → 256×14×14 → 384×7×7). The model has 11,411,970 parameters.
 - LRN: `size=5, alpha=1e-4, beta=0.75, k=1`. PyTorch's alpha/n convention matches Caffe's.
-- SGD momentum 0.9 and weight decay 5e-4 come from the authors' Caffe solver, not the paper text (marked **verify**). The lr is divided by 10 after 10K iterations, converted to epochs with `StepLR`.
+- SGD momentum 0.9 and weight decay 5e-4 are not in the paper text. They were checked against the authors' released gender solver (`GilLevi/AgeGenderDeepLearning`, `gender_net_definitions/solver_test_fold_is_0.prototxt`: base_lr 1e-3, step ×0.1 every 10K iterations, max_iter 50K, batch 50). The lr is divided by 10 after 10K iterations, converted to epochs with `StepLR`. In the full run that came to epoch 31, so the drop never fired; this is documented in the §4 deviations table.
 - Female is the positive class (`gender == 1`). The accuracy CI is a Wilson interval.
-- The paper's reported Adience gender accuracy is hard-coded in `PAPER_RESULTS` (§9) as 85.9 ± 1.4 (single crop) and 86.8 ± 1.4 (over-sample), **marked "verify"**. The paper PDF could not be fetched while the notebook was built.
+- The paper's reported Adience gender accuracy is hard-coded in `PAPER_RESULTS` (§9) as 85.9 ± 1.4 (single crop) and 86.8 ± 1.4 (over-sample). These were checked against Table 2 of the paper, whose caption calls the ± a standard error.
 - The split is stratified by gender, 70/15/15, with `SEED = 42`. The exact split is written to `results/splits.csv`.
 
 ## Environment gotchas
@@ -68,5 +68,5 @@ UTK_DATA_DIR=/path/to/UTKFace jupyter lab
 ## Current status and next steps
 
 - Done: the notebook (smoke-tested end to end on synthetic images), the dataset download, and filename parsing verified on real data (23,708 files → 23,705 parsed, 3 malformed).
-- **Not done: the full GPU run on real data.** No real results exist yet.
-- Next: open the notebook in Colab (T4) from GitHub → add the `KAGGLE_API_TOKEN` secret and the Drive/`/content` config edits → smoke test on the real data and delete its outputs → full run (watch Model A's first epochs for stalling) → verify the paper numbers → optional `MIN_AGE = 10` ablation → report and slides. Setting up ROCm on the Windows PC is optional and lower priority.
+- Done (Dec 8, 2026): smoke test and full run on Colab T4. The outputs are on the user's Drive (`MyDrive/Gender_Prediction`), not in the repo. Test accuracy: Model A 91.23% (center crop) and 91.42% (10-crop), ResNet-18 91.51%; the 95% CIs overlap. Model A did not stall with the paper init. Paper numbers and solver values are verified.
+- Next: optional `MIN_AGE = 10` ablation → report and slides. Setting up ROCm on the Windows PC is optional and lower priority.
